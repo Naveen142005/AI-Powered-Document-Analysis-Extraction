@@ -61,23 +61,58 @@ Base64 decoding handled in RAM to avoid disk I/O and improve performance.
 
 ---
 
-## 📂 Project Structure
-
-    document-analysis-api/
-    │
-    ├── src/
-    │ ├── main.py
-    │ ├── analyzer.py
-    │ ├── models.py
-    │ ├── utils/
-    │ │ ├── ocr.py
-    │ │ ├── preprocessing.py
-    │
-    ├── .env.example
-    ├── requirements.txt
-    ├── Dockerfile
-    ├── docker-compose.yml
+## 📂 Project Structure    
+    ```
+    ├── backend
+    │   ├── src
+    │   │   ├── api
+    │   │   │   └── routes.py
+    │   │   ├── core
+    │   │   │   ├── config.py
+    │   │   │   └── security.py
+    │   │   ├── models
+    │   │   │   └── schemas.py
+    │   │   ├── services
+    │   │   │   ├── analyzer.py
+    │   │   │   └── extractor.py
+    │   │   ├── utils
+    │   │   │   └── preprocessor.py
+    │   │   └── main.py
+    │   └── .env.example
+    ├── frontend
+    │   ├── public
+    │   │   ├── favicon.svg
+    │   │   └── icons.svg
+    │   ├── src
+    │   │   ├── assets
+    │   │   │   ├── hero.png
+    │   │   │   ├── react.svg
+    │   │   │   └── vite.svg
+    │   │   ├── components
+    │   │   │   ├── results
+    │   │   │   │   ├── EntityList.jsx
+    │   │   │   │   └── SummaryCard.jsx
+    │   │   │   ├── ui
+    │   │   │   │   ├── Alert.jsx
+    │   │   │   │   └── Spinner.jsx
+    │   │   │   └── upload
+    │   │   │       └── FileUploader.jsx
+    │   │   ├── App.css
+    │   │   ├── App.jsx
+    │   │   ├── index.css
+    │   │   └── main.jsx
+    │   ├── .gitignore
+    │   ├── README.md
+    │   ├── eslint.config.js
+    │   ├── index.html
+    │   ├── package-lock.json
+    │   ├── package.json
+    │   ├── postcss.config.js
+    │   ├── tailwind.config.js
+    │   └── vite.config.js
+    ├── .gitignore
     └── README.md
+```
 
 
 ---
@@ -87,8 +122,8 @@ Base64 decoding handled in RAM to avoid disk I/O and improve performance.
 ### 1. Clone Repository
 
 ```bash
-    git clone https://github.com/yourusername/document-analysis-api.git
-    cd document-analysis-api
+    git clone https://github.com/Naveen142005/AI-Powered-Document-Analysis-Extraction.git
+    cd AI-Powered-Document-Analysis-Extraction
 
 2. Create Virtual Environment
     python -m venv venv
