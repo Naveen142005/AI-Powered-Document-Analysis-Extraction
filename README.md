@@ -9,10 +9,14 @@
 
 ## 📌 Overview
 
-An intelligent, production-ready REST API that extracts, analyzes, and summarizes content from documents such as PDFs, DOCX, and Images.
+A **production-ready REST API** that extracts, analyzes, and summarizes content from documents such as **PDFs, DOCX, and Images**.
 
-It combines OCR, image processing, and LLM intelligence to generate structured and highly accurate  outputs including:
+It combines:
+- OCR (Optical Character Recognition)
+- Image preprocessing
+- LLM-powered intelligence  
 
+to generate **structured, high-accuracy JSON output**, including:
 - Summary  
 - Named Entities  
 - Sentiment Analysis  
@@ -21,12 +25,12 @@ It combines OCR, image processing, and LLM intelligence to generate structured a
 
 ## ✨ Features
 
-- Supports PDF, DOCX, and Image files  
-- Automatic OCR fallback for scanned documents  
-- AI-powered structured  extraction  
-- In-memory processing for high performance  
-- High accuracy using OpenCV preprocessing + Tesseract  
-- Secure API with API key authentication  
+- 📄 Multi-format support: PDF, DOCX, Images  
+- 🔍 Smart OCR fallback for scanned documents  
+- 🤖 AI-powered structured JSON extraction  
+- ⚡ In-memory processing (no disk I/O)  
+- 🎯 High OCR accuracy with OpenCV preprocessing  
+- 🔐 Secure API with API key authentication  
 
 ---
 
@@ -40,129 +44,154 @@ It combines OCR, image processing, and LLM intelligence to generate structured a
 | DOCX Processing | python-docx |
 | OCR Engine | pytesseract |
 | Image Processing | OpenCV (cv2) |
-| AI Model | Llama 3.3 70B Versatile (Groq) |
+| AI Model | Llama 3.3 70B (Groq) |
 | Validation | Pydantic |
 
 ---
 
 ## 🚀 Architecture & Strategy
 
-### Smart OCR Fallback
-Detects empty text from PDFs and automatically switches to the OCR pipeline for scanned documents.
+### 🧠 Smart OCR Fallback
+Automatically detects empty text in PDFs and switches to OCR for scanned documents.
 
-### OpenCV Image Enhancement
-Grayscale conversion and adaptive thresholding improve OCR accuracy under poor lighting.
+### 🖼️ OpenCV Image Enhancement
+Applies:
+- Grayscale conversion  
+- Adaptive thresholding  
 
-### Structured LLM Output
-Enforces strict `application/` responses and eliminates fragile regex parsing with direct mapping to a Pydantic schema.
+to improve OCR accuracy under poor conditions.
 
-### In-Memory Processing
-Base64 decoding is handled in RAM to avoid disk I/O and improve overall performance.
+### 📦 Structured LLM Output
+- Enforces strict `application/json` responses  
+- Eliminates fragile regex parsing  
+- Maps directly to Pydantic schemas  
+
+### ⚡ In-Memory Processing
+Handles Base64 decoding fully in RAM → faster + scalable.
 
 ---
 
-## 📂 Project Structure  
+## 📂 Project Structure
 
-```text
-├── backend
-│   ├── src
-│   │   ├── api
+```bash
+AI-Powered-Document-Analysis-Extraction/
+│
+├── backend/
+│   ├── src/
+│   │   ├── api/
 │   │   │   └── routes.py
-│   │   ├── core
+│   │   ├── core/
 │   │   │   ├── config.py
 │   │   │   └── security.py
-│   │   ├── models
+│   │   ├── models/
 │   │   │   └── schemas.py
-│   │   ├── services
+│   │   ├── services/
 │   │   │   ├── analyzer.py
 │   │   │   └── extractor.py
-│   │   ├── utils
+│   │   ├── utils/
 │   │   │   └── preprocessor.py
 │   │   └── main.py
 │   └── .env.example
-├── frontend
-│   ├── public
-│   │   ├── favicon.svg
-│   │   └── icons.svg
-│   ├── src
-│   │   ├── assets
-│   │   │   ├── hero.png
-│   │   │   ├── react.svg
-│   │   │   └── vite.svg
-│   │   ├── components
-│   │   │   ├── results
-│   │   │   │   ├── EntityList.jsx
-│   │   │   │   └── SummaryCard.jsx
-│   │   │   ├── ui
-│   │   │   │   ├── Alert.jsx
-│   │   │   │   └── Spinner.jsx
-│   │   │   └── upload
-│   │   │       └── FileUploader.jsx
-│   │   ├── App.css
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── results/
+│   │   │   ├── ui/
+│   │   │   └── upload/
+│   │   ├── assets/
 │   │   ├── App.jsx
-│   │   ├── index.css
 │   │   └── main.jsx
-│   ├── .gitignore
-│   ├── README.md
-│   ├── eslint.config.js
-│   ├── index.html
-│   ├── package-lock.
-│   ├── package.
-│   ├── postcss.config.js
-│   ├── tailwind.config.js
+│   ├── package.json
 │   └── vite.config.js
+│
 ├── .gitignore
 └── README.md
+```
 
-⚙️ Setup Instructions
+---
 
-1. Clone Repository
+## ⚙️ Setup Instructions
 
-git clone [https://github.com/Naveen142005/AI-Powered-Document-Analysis-Extraction.git](https://github.com/Naveen142005/AI-Powered-Document-Analysis-Extraction.git)
+### 1️⃣ Clone Repository
+
+```bash
+git clone https://github.com/Naveen142005/AI-Powered-Document-Analysis-Extraction.git
 cd AI-Powered-Document-Analysis-Extraction
+```
 
-2. Create Virtual Environment
+### 2️⃣ Create Virtual Environment
+
+```bash
 python -m venv venv
-source venv/bin/activate  # On Windows use: venv\Scripts\activate
+source venv/bin/activate   # Linux/macOS
+venv\Scripts\activate      # Windows
+```
 
-3. Install Dependencies
+### 3️⃣ Install Dependencies
+
+```bash
 pip install -r requirements.txt
+```
 
-4. Install Tesseract OCR
-Ubuntu/Debian:
+### 4️⃣ Install Tesseract OCR
+
+**Ubuntu/Debian**
+```bash
 sudo apt-get install tesseract-ocr
-macOS:
-brew install tesseract
-Windows:
-Download and install from the UB Mannheim repository.
+```
 
-5. Configure Environment Variables
-Create a .env file in the root directory and add your API keys:
-Code snippet
+**macOS**
+```bash
+brew install tesseract
+```
+
+**Windows**
+- Download from UB Mannheim repository
+
+### 5️⃣ Configure Environment Variables
+
+Create a `.env` file:
+
+```env
 API_KEY=sk_track2_987654321
 GROQ_API_KEY=your_groq_api_key
+```
 
-6. Run the Server
+### 6️⃣ Run the Server
+
+```bash
 uvicorn src.main:app --reload --host 0.0.0.0 --port 8000
-🧪 API Usage
-Endpoint: POST /api/document-analyze
+```
 
-Headers: - Content-Type: application/
+---
 
-x-api-key: sk_track2_987654321
+## 🧪 API Usage
 
-Request Example
+### 📍 Endpoint
+POST /api/document-analyze
 
+### 📨 Headers
+Content-Type: application/json  
+x-api-key: sk_track2_987654321  
+
+### 📤 Request Example
+
+```bash
 curl -X POST http://localhost:8000/api/document-analyze \
--H "Content-Type: application/" \
+-H "Content-Type: application/json" \
 -H "x-api-key: sk_track2_987654321" \
 -d '{
-    "fileName": "invoice.pdf",
-    "fileType": "pdf",
-    "fileBase64": "JVBERi0xLjQKJcfsj6IKNSAwIG9iago8PC..."
+  "fileName": "invoice.pdf",
+  "fileType": "pdf",
+  "fileBase64": "JVBERi0xLjQKJcfsj6IKNSAwIG9iago8PC..."
 }'
-Response Example
+```
 
+### 📥 Response Example
+
+```json
 {
   "status": "success",
   "fileName": "invoice.pdf",
@@ -175,6 +204,14 @@ Response Example
   },
   "sentiment": "Neutral"
 }
+```
 
-🔐 Authentication
-This API requires a valid x-api-key header for access. Unauthorized requests will be rejected automatically.
+---
+
+## 🔐 Authentication
+
+- All requests require a valid `x-api-key`
+- Unauthorized requests return **401 Unauthorized**
+
+---
+
