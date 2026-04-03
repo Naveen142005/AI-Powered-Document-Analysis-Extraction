@@ -12,21 +12,12 @@ class DocumentRequest(BaseModel):
             raise ValueError("fileBase64 cannot be empty or whitespace")
         return v
 
-class Entities(BaseModel):
-    names: List[str] = Field(default_factory=list)
-    dates: List[str] = Field(default_factory=list)
-    organizations: List[str] = Field(default_factory=list)
-    amounts: List[str] = Field(default_factory=list)
-
 class DocumentResponse(BaseModel):
     status: Literal["success", "error"]
     fileName: str
     summary: str = ""
-    entities: Entities = Field(default_factory=Entities)
-    # The spec requires Positive / Neutral / Negative. 
-    # We add empty string to handle initialization/errors gracefully.
+    entities: dict
+    
     sentiment: Literal["Positive", "Neutral", "Negative", ""] = ""
     
-    # exclude_none ensures this key completely disappears from the JSON 
-    # response if it's None, perfectly matching their required success output.
     error_message: Optional[str] = Field(default=None, exclude_none=True)

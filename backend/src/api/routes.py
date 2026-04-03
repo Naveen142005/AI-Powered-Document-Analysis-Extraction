@@ -5,11 +5,9 @@ from src.services.analyzer import analyse_document_text
 from src.models.schemas import DocumentRequest, DocumentResponse
 from src.core.security import verify_api_key
 from src.services.extractor import extract_raw_text
-# from src.services.analyzer import analyze_document_text
 
 logger = logging.getLogger(__name__)
 
-# Initialize router with a prefix and tags for Swagger UI documentation
 router = APIRouter(
     prefix="/api",
     tags=["Document Processing"]

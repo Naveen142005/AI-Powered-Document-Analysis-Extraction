@@ -1,136 +1,4 @@
-# import base64
-# import io
-# import logging
-# import cv2
-# import numpy as np
-# import pytesseract
-# import fitz  # PyMuPDF
-# from docx import Document
 from src.utils.preprocessor import enhance_image_for_ocr
-
-# pytesseract.pytesseract.tesseract_cmd = r'C:\Users\Sithaarth M\AppData\Local\Programs\Tesseract-OCR\tesseract.exe'
-
-# # Set up production logging
-# logger = logging.getLogger(__name__)
-# logging.basicConfig(level=logging.INFO)
-
-# def fix_base64_padding(b64_string: str) -> str:
-#     """Edge Case: Fixes improperly padded Base64 strings before decoding."""
-#     return b64_string + "=" * ((4 - len(b64_string) % 4) % 4)
-
-# # Update the function
-# def preprocess_and_ocr(image_bytes: bytes) -> str:
-#     try:
-#         # Pass bytes to the dedicated preprocessor
-#         processed_image = enhance_image_for_ocr(image_bytes)
-        
-#         # Unique Feature: Tell Tesseract to look for distinct text blocks/columns!
-#         custom_config = r'--oem 3 --psm 4'
-#         extracted_text = pytesseract.image_to_string(processed_image, config=custom_config)
-        
-#         # Pro-tip: Print the raw text to your terminal so you can see exactly what the LLM sees!
-#         logger.info(f"--- RAW OCR TEXT ---\n{extracted_text.strip()}\n--------------------")
-        
-#         return extracted_text.strip()
-    
-#     except Exception as e:
-#         logger.error(f"OCR Pipeline failed: {str(e)}")
-#         raise RuntimeError(f"OCR Processing error: {str(e)}")
-
-# def extract_from_pdf(file_bytes: bytes) -> str:
-#     """Extracts text, with a smart fallback to OCR for scanned PDFs."""
-#     text_content = []
-#     try:
-#         # Open PDF from memory stream
-#         doc = fitz.open("pdf", file_bytes)
-        
-#         for page_num in range(len(doc)):
-#             page = doc[page_num]
-#             text = page.get_text("text").strip()
-            
-#             # Smart Fallback: If page is mostly empty, it's likely a scanned image
-#             if len(text) < 15:
-#                 logger.info(f"Page {page_num} seems to be a scan. Triggering OCR fallback.")
-#                 # Render page to an image (DPI 150 is a good balance of speed/quality)
-#                 pix = page.get_pixmap(dpi=150)
-#                 img_bytes = pix.tobytes("png")
-#                 text = preprocess_and_ocr(img_bytes)
-                
-#             text_content.append(text)
-            
-#         return "\n\n".join(text_content)
-#     except Exception as e:
-#         logger.error(f"PDF Extraction failed: {str(e)}")
-#         raise RuntimeError("Failed to read PDF document.")
-
-# def extract_from_docx(file_bytes: bytes) -> str:
-#     """Extracts text from paragraphs AND tables to preserve all data."""
-#     text_content = []
-#     try:
-#         doc = Document(io.BytesIO(file_bytes))
-        
-#         # Extract paragraphs
-#         for para in doc.paragraphs:
-#             if para.text.strip():
-#                 text_content.append(para.text.strip())
-                
-#         # Unique Feature: Extract tables (crucial for invoices/forms)
-#         for table in doc.tables:
-#             for row in table.rows:
-#                 row_data = [cell.text.strip() for cell in row.cells if cell.text.strip()]
-#                 if row_data:
-#                     text_content.append(" | ".join(row_data))
-                    
-#         return "\n".join(text_content)
-#     except Exception as e:
-#         logger.error(f"DOCX Extraction failed: {str(e)}")
-#         raise RuntimeError("Failed to read DOCX document.")
-
-# def extract_raw_text(fileType: str, fileBase64: str) -> str:
-#     """
-#     Main router function. Decodes Base64 safely and routes to correct engine.
-#     """
-#     try:
-#         # Edge Case: Fix padding and decode safely
-#         safe_b64 = fix_base64_padding(fileBase64)
-#         file_bytes = base64.b64decode(safe_b64, validate=True)
-        
-#         if fileType == "pdf":
-#             return extract_from_pdf(file_bytes)
-#         elif fileType == "docx":
-#             return extract_from_docx(file_bytes)
-#         elif fileType == "image":
-#             return preprocess_and_ocr(file_bytes)
-#         else:
-#             raise ValueError(f"Unsupported file type: {fileType}")
-            
-#     except base64.binascii.Error:
-#         raise ValueError("Invalid Base64 encoding provided.")
-#     except Exception as e:
-#         raise Exception(f"Extraction orchestrator failed: {str(e)}")
-
-
-"""
-src/core/extractor.py
-
-Production-grade document text extraction engine.
-
-Supports:
-  - PDF  : native text + embedded image OCR (scanned pages & inline images)
-  - DOCX : paragraphs + tables + embedded images via python-docx
-  - Image: direct OCR with advanced preprocessing
-
-Key improvements over baseline:
-  ✅ Embedded image OCR inside PDFs (both full-page scans AND inline images)
-  ✅ Embedded image OCR inside DOCX files
-  ✅ Per-page confidence scoring (skips garbage pages)
-  ✅ Layout-preserving PDF extraction (respects columns)
-  ✅ Table extraction from DOCX with markdown-style formatting
-  ✅ Multi-PSM Tesseract fallback for difficult images
-  ✅ Robust Base64 padding fix
-  ✅ Structured logging throughout
-"""
-
 import base64
 import io
 import logging
@@ -146,24 +14,10 @@ import pytesseract
 from docx import Document
 from PIL import Image
 
-# from src.utils.preprocessor import enhance_image_for_ocr
-
-# from src.utils.preprocessor import (
-#     enhance_image_for_ocr,
-#     enhance_pil_image_for_ocr,
-#     cv2_to_bytes,
-# )
 
 logger = logging.getLogger(__name__)
 
-# ---------------------------------------------------------------------------
-# Tesseract configuration constants
-# ---------------------------------------------------------------------------
 
-# PSM 3  = Fully automatic page segmentation (default — good for most docs)
-# PSM 4  = Assume a single column of text (invoices, letters)
-# PSM 6  = Assume a single uniform block of text
-# PSM 11 = Sparse text — grab what you can (good for low-density pages)
 _TESSERACT_PRIMARY   = r"--oem 3 --psm 3"
 _TESSERACT_COLUMN    = r"--oem 3 --psm 4"
 _TESSERACT_BLOCK     = r"--oem 3 --psm 6"
@@ -300,15 +154,14 @@ def extract_from_pdf(file_bytes: bytes) -> str:
             page_label   = f"page {page_num + 1}/{len(doc)}"
             page_parts   = []
 
-            # --- Stage 1: Native text ---
+           
             # "blocks" mode gives richer layout info; join block texts in order
             native_text = page.get_text("text").strip()
 
             if len(native_text) >= _MIN_TEXT_THRESHOLD:
                 page_parts.append(native_text)
                 logger.info(f"PDF {page_label}: native text extracted ({len(native_text)} chars).")
-            else:
-                # --- Stage 2: Full-page OCR (scanned page) ---
+            else:               
                 logger.info(f"PDF {page_label}: sparse native text → running full-page OCR.")
                 # Render at 200 DPI — good balance of speed and accuracy
                 pix       = page.get_pixmap(dpi=200)
@@ -317,8 +170,7 @@ def extract_from_pdf(file_bytes: bytes) -> str:
 
                 if ocr_text:
                     page_parts.append(ocr_text)
-
-            # --- Stage 3: Always try embedded image OCR ---
+           
             # Even pages with good native text may have image-embedded content
             embedded_text = _extract_embedded_images_from_pdf_page(page, page_num + 1)
             if embedded_text:
@@ -332,6 +184,8 @@ def extract_from_pdf(file_bytes: bytes) -> str:
 
         doc.close()
         return "\n\n".join(text_content)
+
+
 
     except Exception as e:
         logger.error(f"PDF extraction failed: {e}")
@@ -495,10 +349,6 @@ def extract_from_image(file_bytes: bytes) -> str:
         logger.error(f"Image OCR failed: {e}")
         raise RuntimeError(f"Image processing error: {e}")
 
-
-# ---------------------------------------------------------------------------
-# Main router
-# ---------------------------------------------------------------------------
 
 def extract_raw_text(fileType: str, fileBase64: str) -> str:
     """
