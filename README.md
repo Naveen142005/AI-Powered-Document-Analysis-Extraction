@@ -11,7 +11,7 @@
 
 An intelligent, production-ready REST API that extracts, analyzes, and summarizes content from documents such as PDFs, DOCX, and Images.
 
-It combines OCR, image processing, and LLM intelligence to generate structured and highly accurate JSON outputs including:
+It combines OCR, image processing, and LLM intelligence to generate structured and highly accurate  outputs including:
 
 - Summary  
 - Named Entities  
@@ -23,7 +23,7 @@ It combines OCR, image processing, and LLM intelligence to generate structured a
 
 - Supports PDF, DOCX, and Image files  
 - Automatic OCR fallback for scanned documents  
-- AI-powered structured JSON extraction  
+- AI-powered structured  extraction  
 - In-memory processing for high performance  
 - High accuracy using OpenCV preprocessing + Tesseract  
 - Secure API with API key authentication  
@@ -48,141 +48,133 @@ It combines OCR, image processing, and LLM intelligence to generate structured a
 ## 🚀 Architecture & Strategy
 
 ### Smart OCR Fallback
-Detects empty text from PDFs and automatically switches to OCR pipeline for scanned documents.
+Detects empty text from PDFs and automatically switches to the OCR pipeline for scanned documents.
 
 ### OpenCV Image Enhancement
 Grayscale conversion and adaptive thresholding improve OCR accuracy under poor lighting.
 
 ### Structured LLM Output
-Enforces strict application/json response and eliminates fragile regex parsing with direct mapping to Pydantic schema.
+Enforces strict `application/` responses and eliminates fragile regex parsing with direct mapping to a Pydantic schema.
 
 ### In-Memory Processing
-Base64 decoding handled in RAM to avoid disk I/O and improve performance.
+Base64 decoding is handled in RAM to avoid disk I/O and improve overall performance.
 
 ---
 
-## 📂 Project Structure    
-    ```
-    ├── backend
-    │   ├── src
-    │   │   ├── api
-    │   │   │   └── routes.py
-    │   │   ├── core
-    │   │   │   ├── config.py
-    │   │   │   └── security.py
-    │   │   ├── models
-    │   │   │   └── schemas.py
-    │   │   ├── services
-    │   │   │   ├── analyzer.py
-    │   │   │   └── extractor.py
-    │   │   ├── utils
-    │   │   │   └── preprocessor.py
-    │   │   └── main.py
-    │   └── .env.example
-    ├── frontend
-    │   ├── public
-    │   │   ├── favicon.svg
-    │   │   └── icons.svg
-    │   ├── src
-    │   │   ├── assets
-    │   │   │   ├── hero.png
-    │   │   │   ├── react.svg
-    │   │   │   └── vite.svg
-    │   │   ├── components
-    │   │   │   ├── results
-    │   │   │   │   ├── EntityList.jsx
-    │   │   │   │   └── SummaryCard.jsx
-    │   │   │   ├── ui
-    │   │   │   │   ├── Alert.jsx
-    │   │   │   │   └── Spinner.jsx
-    │   │   │   └── upload
-    │   │   │       └── FileUploader.jsx
-    │   │   ├── App.css
-    │   │   ├── App.jsx
-    │   │   ├── index.css
-    │   │   └── main.jsx
-    │   ├── .gitignore
-    │   ├── README.md
-    │   ├── eslint.config.js
-    │   ├── index.html
-    │   ├── package-lock.json
-    │   ├── package.json
-    │   ├── postcss.config.js
-    │   ├── tailwind.config.js
-    │   └── vite.config.js
-    ├── .gitignore
-    └── README.md
-```
+## 📂 Project Structure  
 
+```text
+├── backend
+│   ├── src
+│   │   ├── api
+│   │   │   └── routes.py
+│   │   ├── core
+│   │   │   ├── config.py
+│   │   │   └── security.py
+│   │   ├── models
+│   │   │   └── schemas.py
+│   │   ├── services
+│   │   │   ├── analyzer.py
+│   │   │   └── extractor.py
+│   │   ├── utils
+│   │   │   └── preprocessor.py
+│   │   └── main.py
+│   └── .env.example
+├── frontend
+│   ├── public
+│   │   ├── favicon.svg
+│   │   └── icons.svg
+│   ├── src
+│   │   ├── assets
+│   │   │   ├── hero.png
+│   │   │   ├── react.svg
+│   │   │   └── vite.svg
+│   │   ├── components
+│   │   │   ├── results
+│   │   │   │   ├── EntityList.jsx
+│   │   │   │   └── SummaryCard.jsx
+│   │   │   ├── ui
+│   │   │   │   ├── Alert.jsx
+│   │   │   │   └── Spinner.jsx
+│   │   │   └── upload
+│   │   │       └── FileUploader.jsx
+│   │   ├── App.css
+│   │   ├── App.jsx
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── .gitignore
+│   ├── README.md
+│   ├── eslint.config.js
+│   ├── index.html
+│   ├── package-lock.
+│   ├── package.
+│   ├── postcss.config.js
+│   ├── tailwind.config.js
+│   └── vite.config.js
+├── .gitignore
+└── README.md
 
----
+⚙️ Setup Instructions
 
-## ⚙️ Setup Instructions
+1. Clone Repository
 
-### 1. Clone Repository
-
-```bash
-    git clone https://github.com/Naveen142005/AI-Powered-Document-Analysis-Extraction.git
-    cd AI-Powered-Document-Analysis-Extraction
+git clone [https://github.com/Naveen142005/AI-Powered-Document-Analysis-Extraction.git](https://github.com/Naveen142005/AI-Powered-Document-Analysis-Extraction.git)
+cd AI-Powered-Document-Analysis-Extraction
 
 2. Create Virtual Environment
-    python -m venv venv
-    source venv/bin/activate
+python -m venv venv
+source venv/bin/activate  # On Windows use: venv\Scripts\activate
 
 3. Install Dependencies
-    pip install -r requirements.txt
+pip install -r requirements.txt
 
 4. Install Tesseract OCR
-
-    Ubuntu/Debian:
-
-    sudo apt-get install tesseract-ocr
-
-    macOS:
-
-    brew install tesseract
-
-    Windows:
-
-    Download from UB Mannheim repository
+Ubuntu/Debian:
+sudo apt-get install tesseract-ocr
+macOS:
+brew install tesseract
+Windows:
+Download and install from the UB Mannheim repository.
 
 5. Configure Environment Variables
-
-    Create a .env file:
-
-    API_KEY=sk_track2_987654321
-    GROQ_API_KEY=your_groq_api_key
+Create a .env file in the root directory and add your API keys:
+Code snippet
+API_KEY=sk_track2_987654321
+GROQ_API_KEY=your_groq_api_key
 
 6. Run the Server
-    uvicorn src.main:app --reload --host 0.0.0.0 --port 8000
-    🧪 API Usage
-    Endpoint
-    POST /api/document-analyze
-    Headers
-    Content-Type: application/json
-    x-api-key: sk_track2_987654321
-    Request Example
-    curl -X POST http://localhost:8000/api/document-analyze \
-    -H "Content-Type: application/json" \
-    -H "x-api-key: sk_track2_987654321" \
-    -d '{
-        "fileName": "invoice.pdf",
-        "fileType": "pdf",
-        "fileBase64": "JVBERi0xLjQKJcfsj6IKNSAwIG9iago8PC..."
-    }'
-    Response Example
-    {
-    "status": "success",
+uvicorn src.main:app --reload --host 0.0.0.0 --port 8000
+🧪 API Usage
+Endpoint: POST /api/document-analyze
+
+Headers: - Content-Type: application/
+
+x-api-key: sk_track2_987654321
+
+Request Example
+
+curl -X POST http://localhost:8000/api/document-analyze \
+-H "Content-Type: application/" \
+-H "x-api-key: sk_track2_987654321" \
+-d '{
     "fileName": "invoice.pdf",
-    "summary": "This document is an invoice issued by ABC Pvt Ltd to Ravi Kumar on 10 March 2026 for an amount of ₹10,000.",
-    "entities": {
-        "names": ["Ravi Kumar"],
-        "dates": ["10 March 2026"],
-        "organizations": ["ABC Pvt Ltd"],
-        "amounts": ["₹10,000"]
-    },
-    "sentiment": "Neutral"
-    }
+    "fileType": "pdf",
+    "fileBase64": "JVBERi0xLjQKJcfsj6IKNSAwIG9iago8PC..."
+}'
+Response Example
+
+{
+  "status": "success",
+  "fileName": "invoice.pdf",
+  "summary": "This document is an invoice issued by ABC Pvt Ltd to Ravi Kumar on 10 March 2026 for an amount of ₹10,000.",
+  "entities": {
+    "names": ["Ravi Kumar"],
+    "dates": ["10 March 2026"],
+    "organizations": ["ABC Pvt Ltd"],
+    "amounts": ["₹10,000"]
+  },
+  "sentiment": "Neutral"
+}
 
 🔐 Authentication
-    API requires a valid x-api-key. Unauthorized requests will be rejected.
+This API requires a valid x-api-key header for access. Unauthorized requests will be rejected automatically.
