@@ -1,38 +1,3 @@
-# import cv2
-# import numpy as np
-# import logging
-
-# logger = logging.getLogger(__name__)
-# import cv2
-# import numpy as np
-# import logging
-
-# logger = logging.getLogger(__name__)
-
-# def enhance_image_for_ocr(image_bytes: bytes) -> np.ndarray:
-#     """
-#     Enhanced for complex layouts (resumes, colored backgrounds).
-#     Avoids aggressive thresholding that destroys white-on-black text.
-#     """
-#     try:
-#         nparr = np.frombuffer(image_bytes, np.uint8)
-#         img = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
-
-#         if img is None:
-#             raise ValueError("Invalid image data provided for enhancement.")
-
-#         # 1. Convert to grayscale (safest for all text colors)
-#         gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-
-#         # 2. Slight contrast bump (makes text pop without destroying backgrounds)
-#         # alpha = Contrast control (1.0-3.0), beta = Brightness control (0-100)
-#         adjusted_contrast = cv2.convertScaleAbs(gray, alpha=1.2, beta=10)
-
-#         return adjusted_contrast
-#     except Exception as e:
-#         logger.error(f"Image enhancement pipeline failed: {str(e)}")
-#         raise RuntimeError(f"Failed to preprocess image: {str(e)}")
-
 import cv2
 import numpy as np
 import logging

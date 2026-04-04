@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Optional
 
 import cv2
-import fitz  # PyMuPDF
+import fitz  
 import numpy as np
 import pytesseract
 from docx import Document
@@ -23,19 +23,14 @@ _TESSERACT_COLUMN    = r"--oem 3 --psm 4"
 _TESSERACT_BLOCK     = r"--oem 3 --psm 6"
 _TESSERACT_SPARSE    = r"--oem 3 --psm 11"
 
-# Minimum character count to consider a page "successfully extracted"
+
 _MIN_TEXT_THRESHOLD = 20
-# Minimum image pixel area to bother running OCR on an embedded image
 _MIN_IMAGE_PIXELS   = 5_000   # 100×50 px
 
 
-# ---------------------------------------------------------------------------
-# Utility helpers
-# ---------------------------------------------------------------------------
 
 def fix_base64_padding(b64_string: str) -> str:
     """Fixes improperly padded Base64 strings before decoding."""
-    # Strip data-URI prefix if present (e.g. "data:application/pdf;base64,...")
     if "," in b64_string:
         b64_string = b64_string.split(",", 1)[1]
     b64_string = b64_string.strip()
@@ -192,10 +187,6 @@ def extract_from_pdf(file_bytes: bytes) -> str:
         raise RuntimeError(f"Failed to read PDF document: {e}")
 
 
-# ---------------------------------------------------------------------------
-# DOCX extraction
-# ---------------------------------------------------------------------------
-
 def _extract_images_from_docx(docx_bytes: bytes) -> str:
     """
     Extracts and OCRs all embedded images from a DOCX file.
@@ -322,10 +313,6 @@ def extract_from_docx(file_bytes: bytes) -> str:
         logger.error(f"DOCX extraction failed: {e}")
         raise RuntimeError(f"Failed to read DOCX document: {e}")
 
-
-# ---------------------------------------------------------------------------
-# Image extraction (direct OCR)
-# ---------------------------------------------------------------------------
 
 def extract_from_image(file_bytes: bytes) -> str:
     """

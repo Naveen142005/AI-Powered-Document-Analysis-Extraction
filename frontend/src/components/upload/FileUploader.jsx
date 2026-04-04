@@ -13,7 +13,7 @@ export default function FileUploader({ onFileSelect, isLoading }) {
   const [error, setError] = useState(null);
   const fileInputRef = useRef(null);
 
-  // Allowed file types based on your FastAPI backend
+  
   const ALLOWED_TYPES = {
     'application/pdf': 'PDF',
     'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'DOCX',
@@ -38,13 +38,13 @@ export default function FileUploader({ onFileSelect, isLoading }) {
     setError(null);
     if (!file) return;
 
-    // Edge case: File is too large (e.g., > 10MB)
+   
     if (file.size > 10 * 1024 * 1024) {
       setError('File size must be less than 10MB.');
       return;
     }
 
-    // Edge case: Invalid file type
+    
     const isDocx = file.name.endsWith('.docx');
     if (!ALLOWED_TYPES[file.type] && !isDocx) {
       setError('Invalid file type. Please upload a PDF, DOCX, or Image.');
@@ -52,7 +52,7 @@ export default function FileUploader({ onFileSelect, isLoading }) {
     }
 
     setSelectedFile(file);
-    onFileSelect(file); // Send it up to the parent App component
+    onFileSelect(file); 
   };
 
   const handleDrop = useCallback((e) => {
@@ -84,14 +84,12 @@ export default function FileUploader({ onFileSelect, isLoading }) {
     }
   };
 
-  // Determine which icon to show for the selected file
   const getFileIcon = () => {
     if (!selectedFile) return <DocumentIcon className="h-8 w-8 text-primary-500" />;
     if (selectedFile.type.includes('image')) return <PhotoIcon className="h-8 w-8 text-primary-500" />;
     return <DocumentIcon className="h-8 w-8 text-primary-500" />;
   };
 
-  // ... keep all the javascript logic above exactly the same ...
   return (
     <div className="w-full">
       {error && <div className="mb-4"><Alert type="error" message={error} /></div>}

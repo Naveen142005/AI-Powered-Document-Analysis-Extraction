@@ -14,13 +14,10 @@ logger = logging.getLogger(__name__)
 client     = Groq(api_key=settings.groq_api_key)
 MODEL_NAME = "llama-3.3-70b-versatile"
 
-# ---------------------------------------------------------------------------
-# Constants & Prompts
-# ---------------------------------------------------------------------------
 
 _EMPTY_RESULT = {
     "summary": "",
-    "entities": {}, # <-- Now dynamic!
+    "entities": {}, 
     "sentiment": "Neutral",
 }
 
@@ -58,9 +55,7 @@ Write a single, coherent 2–3 sentence summary that captures the overall purpos
 Return ONLY the summary string — no JSON, no labels, no preamble.
 """.strip()
 
-# ---------------------------------------------------------------------------
-# Helpers
-# ---------------------------------------------------------------------------
+
 
 def _normalise(value: str) -> str:
     return re.sub(r"\s+", " ", value.strip()).strip()
@@ -84,11 +79,9 @@ def _merge_results(results: list[dict]) -> dict:
     sentiment_votes = []
 
     for res in results:
-        # Dynamically merge all categories
         res_entities = res.get("entities", {})
         if isinstance(res_entities, dict):
             for category, items in res_entities.items():
-                # Title-case the category (e.g., "skills" and "Skills" become one)
                 clean_category = category.strip().title()
                 
                 if clean_category not in merged["entities"]:

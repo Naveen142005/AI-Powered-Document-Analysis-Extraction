@@ -18,8 +18,8 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],      # The ultimate wildcard is back!
-    allow_credentials=False,  # <-- THIS IS THE SECRET FIX. Set this to False!
+    allow_origins=["*"],      
+    allow_credentials=False,  
     allow_methods=["*"],
     allow_headers=["*"],
 )
