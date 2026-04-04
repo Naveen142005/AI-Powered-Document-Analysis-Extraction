@@ -64,7 +64,7 @@ export default function App() {
 
       // Using the render deployed url.
      
-      const response = await fetch("https://ai-powered-document-analysis-extraction-7q7o.onrender.com/api/document-analyze", {
+      const response = await fetch("https://ai-powered-document-analysis-extraction-1-oy7j.onrender.com/api/document-analyze", {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-api-key": import.meta.env.VITE_BACKEND_API_KEY },
         body: JSON.stringify({ fileName: file.name, fileType, fileBase64: base64Data })
