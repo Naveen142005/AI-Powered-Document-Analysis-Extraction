@@ -2,7 +2,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.109.2-009688.svg)
-![AI](https://img.shields.io/badge/AI-Llama_3.3_70B_(Groq)-orange.svg)
+![AI](<https://img.shields.io/badge/AI-Llama_3.3_70B_(Groq)-orange.svg>)
 ![OpenCV](https://img.shields.io/badge/OpenCV-Image_Processing-green.svg)
 
 ---
@@ -12,61 +12,68 @@
 A **production-ready REST API** that extracts, analyzes, and summarizes content from documents such as **PDFs, DOCX, and Images**.
 
 It combines:
+
 - OCR (Optical Character Recognition)
 - Image preprocessing
-- LLM-powered intelligence  
+- LLM-powered intelligence
 
 to generate **structured, high-accuracy JSON output**, including:
-- Summary  
-- Named Entities  
-- Sentiment Analysis  
+
+- Summary
+- Named Entities
+- Sentiment Analysis
 
 ---
 
 ## ✨ Features
 
-- 📄 Multi-format support: PDF, DOCX, Images  
-- 🔍 Smart OCR fallback for scanned documents  
-- 🤖 AI-powered structured JSON extraction  
-- ⚡ In-memory processing (no disk I/O)  
-- 🎯 High OCR accuracy with OpenCV preprocessing  
-- 🔐 Secure API with API key authentication  
+- 📄 Multi-format support: PDF, DOCX, Images
+- 🔍 Smart OCR fallback for scanned documents
+- 🤖 AI-powered structured JSON extraction
+- ⚡ In-memory processing (no disk I/O)
+- 🎯 High OCR accuracy with OpenCV preprocessing
+- 🔐 Secure API with API key authentication
 
 ---
 
 ## 🏗️ Tech Stack
 
-| Layer | Technology |
-|------|-----------|
-| Backend Framework | FastAPI |
-| Language | Python 3.10+ |
-| PDF Processing | PyMuPDF (fitz) |
-| DOCX Processing | python-docx |
-| OCR Engine | pytesseract |
-| Image Processing | OpenCV (cv2) |
-| AI Model | Llama 3.3 70B (Groq) |
-| Validation | Pydantic |
+| Layer             | Technology           |
+| ----------------- | -------------------- |
+| Backend Framework | FastAPI              |
+| Language          | Python 3.10+         |
+| PDF Processing    | PyMuPDF (fitz)       |
+| DOCX Processing   | python-docx          |
+| OCR Engine        | pytesseract          |
+| Image Processing  | OpenCV (cv2)         |
+| AI Model          | Llama 3.3 70B (Groq) |
+| Validation        | Pydantic             |
 
 ---
 
 ## 🚀 Architecture & Strategy
 
 ### 🧠 Smart OCR Fallback
+
 Automatically detects empty text in PDFs and switches to OCR for scanned documents.
 
 ### 🖼️ OpenCV Image Enhancement
+
 Applies:
-- Grayscale conversion  
-- Adaptive thresholding  
+
+- Grayscale conversion
+- Adaptive thresholding
 
 to improve OCR accuracy under poor conditions.
 
 ### 📦 Structured LLM Output
-- Enforces strict `application/json` responses  
-- Eliminates fragile regex parsing  
-- Maps directly to Pydantic schemas  
+
+- Enforces strict `application/json` responses
+- Eliminates fragile regex parsing
+- Maps directly to Pydantic schemas
 
 ### ⚡ In-Memory Processing
+
 Handles Base64 decoding fully in RAM → faster + scalable.
 
 ---
@@ -138,16 +145,19 @@ pip install -r requirements.txt
 ### 4️⃣ Install Tesseract OCR
 
 **Ubuntu/Debian**
+
 ```bash
 sudo apt-get install tesseract-ocr
 ```
 
 **macOS**
+
 ```bash
 brew install tesseract
 ```
 
 **Windows**
+
 - Download from UB Mannheim repository
 
 ### 5️⃣ Configure Environment Variables
@@ -170,11 +180,13 @@ uvicorn src.main:app --reload --host 0.0.0.0 --port 8000
 ## 🧪 API Usage
 
 ### 📍 Endpoint
+
 POST /api/document-analyze
 
 ### 📨 Headers
+
 Content-Type: application/json  
-x-api-key: sk_track2_987654321  
+x-api-key: sk_track2_987654321
 
 ### 📤 Request Example
 
@@ -215,3 +227,9 @@ curl -X POST http://localhost:8000/api/document-analyze \
 
 ---
 
+## AI Tools Used
+
+- **Llama 3.3 70B (Groq)**: For advanced document understanding and structured JSON output.
+- **Gemini and claude**: For development.
+
+---
