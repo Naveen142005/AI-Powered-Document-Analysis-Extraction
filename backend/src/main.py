@@ -16,20 +16,14 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# CORS Middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://localhost:3000",
-       
-    ],
-    # This magic line allows ALL Vercel deployment URLs for your specific project
-    allow_origin_regex=r"https://ai-powered-document-analysis-extrac.*\.vercel\.app",
-    allow_credentials=True,
+    allow_origins=["*"],      # The ultimate wildcard is back!
+    allow_credentials=False,  # <-- THIS IS THE SECRET FIX. Set this to False!
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 
 # Performance Telemetry Middleware
 @app.middleware("http")
