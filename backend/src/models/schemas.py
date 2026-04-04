@@ -16,5 +16,6 @@ class DocumentResponse(BaseModel):
     status: str
     fileName: str
     summary: Optional[str] = None
-    entities: dict 
-    message: Optional[str] = None
+    entities: Optional[Any] = None 
+    error_message: Optional[str] = None 
+    sentiment: Optional[str] = None
