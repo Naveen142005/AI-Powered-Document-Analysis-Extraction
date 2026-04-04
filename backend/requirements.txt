@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+python-multipart
+python-dotenv
+groq
+langchain-text-splitters
+PyMuPDF        
+Pillow         
+pytesseract    
+opencv-python
