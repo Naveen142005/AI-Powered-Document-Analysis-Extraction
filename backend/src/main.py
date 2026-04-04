@@ -19,7 +19,12 @@ app = FastAPI(
 # CORS Middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=[
+        "https://ai-powered-document-analysis-extraction-rmuzvor79.vercel.app",
+        "https://ai-powered-document-analysis-extrac.vercel.app"
+        "http://localhost:5173",
+        "http://localhost:3000"
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
