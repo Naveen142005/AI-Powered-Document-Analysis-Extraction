@@ -7,22 +7,20 @@ import { TagIcon } from '@heroicons/react/24/outline';
 
 export default function App() {
   const [isLoading, setIsLoading] = useState(false);
+  const [isTakingLonger, setIsTakingLonger] = useState(false); // NEW STATE
   const [progress, setProgress] = useState(0); 
   const [result, setResult] = useState(null);
   const [error, setError] = useState(null);
   
   const resultsRef = useRef(null);
 
-  
   useEffect(() => {
     let timer;
     if (isLoading) {
       setProgress(0);
       timer = setInterval(() => {
         setProgress((oldProgress) => {
-          
           if (oldProgress >= 95) return 95;
-          
           const increment = oldProgress < 50 ? 15 : oldProgress < 80 ? 5 : 2;
           return Math.min(oldProgress + increment, 95);
         });
@@ -31,7 +29,6 @@ export default function App() {
     return () => clearInterval(timer);
   }, [isLoading]);
 
-  
   useEffect(() => {
     if (result && !isLoading && resultsRef.current) {
       setTimeout(() => {
@@ -51,8 +48,14 @@ export default function App() {
     if (!file) { setResult(null); setError(null); return; }
     
     setIsLoading(true); 
+    setIsTakingLonger(false); // Reset patience message
     setError(null); 
     setResult(null);
+
+    // ⏲️ Start the 25-second patience timer
+    const patienceTimer = setTimeout(() => {
+      setIsTakingLonger(true);
+    }, 25000);
 
     try {
       const base64Full = await toBase64(file);
@@ -62,23 +65,21 @@ export default function App() {
       if (file.type.includes("image")) fileType = "image";
       if (file.name.endsWith(".docx")) fileType = "docx";
 
-      // Using the render deployed url.
-     
       const response = await fetch("https://ai-powered-document-analysis-extraction-1-oy7j.onrender.com/api/document-analyze", {
         method: "POST",
-        headers: { "Content-Type": "application/json", "x-api-key": import.meta.env.VITE_BACKEND_API_KEY },
+        headers: { 
+          "Content-Type": "application/json", 
+          "x-api-key": import.meta.env.VITE_BACKEND_API_KEY 
+        },
         body: JSON.stringify({ fileName: file.name, fileType, fileBase64: base64Data })
       });
-
-      
 
       const data = await response.json();
       if (data.status === "error") throw new Error(data.error_message);
       
       setResult(data);
-
-      
       setProgress(100);
+      
       setTimeout(() => {
         setIsLoading(false);
       }, 400);
@@ -86,6 +87,10 @@ export default function App() {
     } catch (err) {
       setError(err.message || "Failed to connect to the analysis engine.");
       setIsLoading(false);
+    } finally {
+      // 🛑 Clean up the timer regardless of success or failure
+      clearTimeout(patienceTimer);
+      setIsTakingLonger(false);
     }
   };
 
@@ -115,7 +120,6 @@ export default function App() {
 
         {error && <div className="w-full max-w-2xl mb-8"><Alert type="error" message={error} /></div>}
 
-        
         {isLoading && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-md animate-fade-in">
             <div className="bg-white/90 backdrop-blur-xl p-10 md:p-14 rounded-[2.5rem] shadow-2xl border border-white flex flex-col w-full max-w-md transform transition-all duration-300">
@@ -125,38 +129,36 @@ export default function App() {
                 <span className="text-indigo-600 font-bold text-lg">{progress}%</span>
               </div>
 
-              
               <div className="w-full bg-slate-100 rounded-full h-3 mb-6 overflow-hidden shadow-inner border border-slate-200/50">
-                
                 <div 
                   className="bg-gradient-to-r from-blue-500 to-indigo-600 h-3 rounded-full transition-all duration-300 ease-out relative"
                   style={{ width: `${progress}%` }}
                 >
-                  
                   <div className="absolute top-0 left-0 right-0 bottom-0 bg-white/20 rounded-full animate-pulse"></div>
                 </div>
               </div>
 
-              <p className="text-slate-500 font-medium text-sm text-center animate-pulse">
-                {progress < 40 ? "Reading document layout..." : 
-                 progress < 80 ? "Running OCR pipeline..." : 
-                 "LLM synthesizing entities..."}
+              <p className="text-slate-500 font-medium text-sm text-center">
+                {isTakingLonger ? (
+                   <span className="text-amber-600 animate-pulse font-semibold">
+                     Server is waking up. Almost there...
+                   </span>
+                ) : (
+                  progress < 40 ? "Reading document layout..." : 
+                  progress < 80 ? "Running pipelines..." : 
+                  "LLM synthesizing entities..."
+                )}
               </p>
 
             </div>
           </div>
         )}
 
-        
         {result && !isLoading && (
           <section ref={resultsRef} className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-slide-up pb-16 pt-4">
-            
-            
             <div className="md:col-span-full">
               <SummaryCard summary={result.summary} sentiment={result.sentiment} />
             </div>
-            
-            
             {Object.entries(result.entities || {}).map(([categoryName, items], index) => (
               <EntityList 
                 key={index} 
@@ -170,4 +172,4 @@ export default function App() {
       </main>
     </div>
   );
-}
+} 
