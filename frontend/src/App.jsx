@@ -63,11 +63,14 @@ export default function App() {
       if (file.name.endsWith(".docx")) fileType = "docx";
 
       // Using the render deployed url.
+     
       const response = await fetch("https://ai-powered-document-analysis-extraction-7q7o.onrender.com/api/document-analyze", {
         method: "POST",
-        headers: { "Content-Type": "application/json", "x-api-key": "sk_track2_987654321" },
+        headers: { "Content-Type": "application/json", "x-api-key": import.meta.env.VITE_BACKEND_API_KEY },
         body: JSON.stringify({ fileName: file.name, fileType, fileBase64: base64Data })
       });
+
+      
 
       const data = await response.json();
       if (data.status === "error") throw new Error(data.error_message);
@@ -94,8 +97,7 @@ export default function App() {
 
       <header className="text-center mb-12 mt-12 max-w-3xl z-10 animate-fade-in relative">
         <div className="inline-block mb-4 px-4 py-1.5 rounded-full border border-indigo-100 bg-indigo-50/50 text-indigo-600 text-sm font-semibold shadow-sm backdrop-blur-sm">
-          Powered by Llama 3.3 70B
-          
+          Built by Naveen Kumar M
         </div>
         <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-800 drop-shadow-sm">
           AI Document Intelligence
