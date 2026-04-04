@@ -1,15 +1,15 @@
 # Use Python 3.11
 FROM python:3.11-slim
 
-# Install system dependencies for OCR and OpenCV
-RUN apt-get update && apt-get install -y \
+# Install system dependencies with extra stability flags
+RUN apt-get update --fix-missing && apt-get install -y --no-install-recommends \
     tesseract-ocr \
     libtesseract-dev \
     libgl1-mesa-glx \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
-# Set the working directory 
+# Set the working directory
 WORKDIR /app
 
 # Install Python dependencies
