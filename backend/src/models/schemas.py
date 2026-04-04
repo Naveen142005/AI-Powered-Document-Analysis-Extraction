@@ -1,5 +1,5 @@
 from pydantic import BaseModel, Field, field_validator
-from typing import List, Literal, Optional
+from typing import Any, Dict, List, Literal, Optional
 
 class DocumentRequest(BaseModel):
     fileName: str = Field(..., description="Name of the uploaded file")
@@ -13,11 +13,8 @@ class DocumentRequest(BaseModel):
         return v
 
 class DocumentResponse(BaseModel):
-    status: Literal["success", "error"]
+    status: str
     fileName: str
-    summary: str = ""
-    entities: dict
-    
-    sentiment: Literal["Positive", "Neutral", "Negative", ""] = ""
-    
-    error_message: Optional[str] = Field(default=None, exclude_none=True)
+    summary: Optional[str] = None
+    entities: dict 
+    message: Optional[str] = None
